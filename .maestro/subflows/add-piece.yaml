@@ -1,0 +1,29 @@
+# Opens the floor, opens a piece from it, picks a size (and a color, when given), and adds it to the bag.
+# The bag drawer then opens on the line just added.
+# Params:
+#   PIECE  the piece's name as the floor shows it (required); pick one that is not in the
+#          opening spread (Oxford Cloth Shirt, Charcoal Wool Overcoat, Camel Field Jacket are)
+#   SIZE   the size label (required), such as M or 48
+#   COLOR  optional; the photograph's color, such as Oat. The page opens on the piece's first color.
+url: http://localhost:4200
+---
+# Start from the floor whatever page the caller is on; the bag is kept in localStorage.
+- openLink: http://localhost:4200/
+- scrollUntilVisible:
+    element: ${PIECE}
+    centerElement: true
+- tapOn: ${PIECE}
+- assertVisible: "Add to bag"
+- runFlow:
+    when:
+      true: "${typeof COLOR !== 'undefined' && COLOR !== ''}"
+    commands:
+      - tapOn:
+          text: ${COLOR}
+          above: "Size"
+# The related pieces under the page list their sizes too, so keep the tap above the button.
+- tapOn:
+    text: ${SIZE}
+    above: "Add to bag"
+- tapOn: "Add to bag"
+- assertVisible: "Added ${PIECE}.*"

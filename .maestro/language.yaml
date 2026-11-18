@@ -1,0 +1,22 @@
+# The header's en / es control switches the whole shop to Spanish and back.
+url: http://localhost:4200
+name: Language switch
+tags:
+  - i18n
+---
+- launchApp:
+    clearState: true
+- assertVisible: "The floor"
+- tapOn:
+    id: "Spanish"
+- assertVisible: "La planta"
+- assertVisible: "Una planta pequeña de ropa"
+- assertVisible: "Entrar"
+# Piece names are translated too.
+- scrollUntilVisible:
+    element: "Jersey de merino"
+    centerElement: true
+- tapOn: "Jersey de merino"
+- assertVisible: "Añadir a la bolsa"
+- tapOn: "\\s*en\\s*"
+- assertVisible: "Add to bag"

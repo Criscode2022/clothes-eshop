@@ -1,0 +1,15 @@
+# A visitor cannot open the desk or the backoffice, and a client's order list asks for a sign-in.
+url: http://localhost:4200
+name: Staff areas are closed to visitors
+tags:
+  - access
+---
+- launchApp:
+    clearState: true
+- openLink: http://localhost:4200/desk
+- assertVisible: "This part of the shop is closed to you"
+- assertVisible: "Sign in as staff"
+- openLink: http://localhost:4200/owner
+- assertVisible: "This part of the shop is closed to you"
+- openLink: http://localhost:4200/account/orders
+- assertVisible: "Sign in or create an account"

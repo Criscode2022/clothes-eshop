@@ -1,0 +1,45 @@
+# Checkout refuses an incomplete form and says what is missing, and the payment methods follow
+# the delivery: cash only for a parcel, the shop only for a pickup.
+url: http://localhost:4200
+name: Checkout validation
+tags:
+  - checkout
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: subflows/add-piece.yaml
+    env:
+      PIECE: Wide Cotton Trouser
+      SIZE: "48"
+- tapOn: "Check out"
+- assertVisible: "Checkout"
+# A malformed email is named as such once the field is left.
+- tapOn: "Email"
+- inputText: "ada@"
+- tapOn: "Full name"
+- assertVisible: ".*Enter an email address, like name@example\\.com\\..*"
+
+# Shipping offers cash on arrival and no payment at the shop; pickup is the other way round.
+- scrollUntilVisible:
+    element: "Cash when it arrives"
+- assertNotVisible: "Pay at the shop"
+- scrollUntilVisible:
+    element: "Pick up at the shop"
+    direction: UP
+- tapOn: "Pick up at the shop"
+- scrollUntilVisible:
+    element: "Pay at the shop"
+- assertNotVisible: "Cash when it arrives"
+
+# Placing the order with fields missing stops on them.
+- scrollUntilVisible:
+    element: ".*Place order.*"
+- tapOn: ".*Place order.*"
+- assertNotVisible: ".*Your order is placed.*"
+# The page goes back up to the first field with an error.
+- assertVisible: "Enter your full name."
+- assertVisible: "Enter an email address, like name@example.com."
+- assertVisible: "Enter a phone number."
+- scrollUntilVisible:
+    element: ".*Choose how you will pay\\..*"

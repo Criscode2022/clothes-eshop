@@ -4,7 +4,7 @@ title: Testing · flujos completos
 
 # Testing · flujos completos
 
-Marlow no tiene Playwright. Los recorridos de punta a punta se prueban con la app entera en TestBed: las rutas reales de `app.routes.ts`, el shell, los guards y las páginas, sobre jsdom. Las llamadas a `/api/*` no se simulan: un interceptor las pasa a `handleShopHttp`, el mismo código del servidor, con el libro de la tienda en memoria. 9 ficheros, 81 tests.
+Marlow no tiene Playwright. Los recorridos de punta a punta se prueban con la app entera en TestBed: las rutas reales de `app.routes.ts`, el shell, los guards y las páginas, sobre jsdom. Las llamadas a `/api/*` no se simulan: un interceptor las pasa a `handleShopHttp`, el mismo código del servidor, con el libro de la tienda en memoria. 9 ficheros, 81 tests. Al final de esta página, Maestro recorre además la tienda en un navegador real.
 
 ```ts
 const shopApiInterceptor: HttpInterceptorFn = (req, next) => {
@@ -97,3 +97,45 @@ it('refuses clients at both staff areas and workers at the backoffice', async ()
 ## Lo que no cubren
 
 jsdom no pinta: no hay layout, ni `showModal()` (`ui/dialog.ts` usa el atributo `open` como reserva), ni View Transitions. El aspecto, el móvil y la accesibilidad se revisaron con Chrome headless y axe-core durante el trabajo (escritorio y móvil, claro y oscuro), con scripts que no están en el repo.
+
+## En un navegador real: Maestro
+
+`.maestro/` tiene 8 flujos de [Maestro](https://maestro.dev) que recorren la tienda en Chromium, contra el servidor de desarrollo con el libro en memoria. Ven lo que jsdom no ve: el scroll de la planta, el panel de la bolsa abierto de verdad y el checkout con sus errores en pantalla.
+
+| Flujo                      | Comprueba                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `smoke.yaml`               | La planta se abre con su portada, las prendas y la bolsa vacía                                                                                |
+| `browse-category.yaml`     | Cada categoría de la cabecera muestra solo sus prendas; la miga vuelve a la planta                                                            |
+| `piece-page.yaml`          | La ficha pide una talla antes de añadir, el color se elige en ella y Back vuelve a la tarjeta de la que se vino                               |
+| `bag.yaml`                 | El panel se abre en la línea añadida, cuenta lo que falta para el envío gratis, cambia cantidades, quita líneas y sobrevive a una recarga     |
+| `guest-checkout.yaml`      | Un invitado compra para recoger y pagar en la tienda; su pedido no tiene botón de cancelar y le da la referencia para hacerlo en el mostrador |
+| `checkout-validation.yaml` | El checkout señala cada campo que falta, y los métodos de pago siguen a la entrega                                                            |
+| `language.yaml`            | `en` / `es` cambia la tienda entera, nombres de prenda incluidos                                                                              |
+| `staff-areas.yaml`         | Un visitante no abre el mostrador ni la trastienda, y sus pedidos piden entrar                                                                |
+
+Los pasos que se repiten van en `subflows/`, como añadir una prenda:
+
+```yaml
+- openLink: http://localhost:4200/
+- scrollUntilVisible:
+    element: ${PIECE}
+    centerElement: true
+- tapOn: ${PIECE}
+# Las prendas relacionadas, bajo la ficha, también listan tallas.
+- tapOn:
+    text: ${SIZE}
+    above: 'Add to bag'
+- tapOn: 'Add to bag'
+- assertVisible: 'Added ${PIECE}.*'
+```
+
+```bash
+DATABASE_URL= npm start   # el libro en memoria: el checkout no escribe en Neon
+maestro test .maestro/    # los 8 flujos, unos 4 minutos
+```
+
+Cada pasada de `guest-checkout.yaml` gasta una prenda del stock en memoria; reiniciar el servidor lo repone.
+
+Los agentes tienen además el servidor MCP de Maestro (`maestro` en `.mcp.json`), que arranca `scripts/maestro-mcp.mjs`: inspecciona la pantalla, corre un flujo y ayuda a escribir los nuevos. El script busca Java y el CLI, porque Maestro no arranca sin `JAVA_HOME`.
+
+Los flujos no están en ningún CI. Comprobado el 18 de noviembre de 2026: los 8 pasan en local.

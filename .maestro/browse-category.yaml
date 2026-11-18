@@ -1,0 +1,32 @@
+# The header's categories open a page with only that category's pieces, under a
+# "Shop › <category>" breadcrumb that leads back to the whole floor.
+url: http://localhost:4200
+name: Browse by category
+tags:
+  - catalog
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    text: "Knitwear"
+    index: 0
+- assertVisible: "Merino Crew Neck"
+- assertVisible: "Ribbed Cardigan"
+- assertNotVisible: "Silk Tunic"
+- assertNotVisible: "Pleated Wool Trouser"
+- tapOn:
+    text: "Trousers"
+    index: 0
+- assertVisible: "Pleated Wool Trouser"
+- assertVisible: "Wide Cotton Trouser"
+- assertNotVisible: "Merino Crew Neck"
+# The breadcrumb's first step is the whole floor again.
+- tapOn:
+    text: "Shop"
+    below: "Back|Trousers"
+    index: 0
+- scrollUntilVisible:
+    element: "Silk Tunic"
+- scrollUntilVisible:
+    element: "Merino Crew Neck"
+    direction: UP

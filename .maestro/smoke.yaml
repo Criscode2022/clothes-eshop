@@ -1,0 +1,22 @@
+# The shop floor loads for a visitor: the opening spread, the floor with every category, and an
+# empty bag.
+# Needs the dev server: DATABASE_URL= npm start (an empty DATABASE_URL keeps orders in memory)
+# Run: maestro test .maestro/smoke.yaml
+url: http://localhost:4200
+name: Smoke - the floor opens
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- assertVisible: "A small ready-to-wear floor"
+- assertVisible: "The floor"
+- assertVisible: "Sign in"
+- assertVisible: "Free shipping from \\$200\\."
+# The floor's cards sit below the opening spread.
+- scrollUntilVisible:
+    element: "Merino Crew Neck"
+- scrollUntilVisible:
+    element: "Silk Tunic"
+- scrollUntilVisible:
+    element: "Shop by category"

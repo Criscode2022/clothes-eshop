@@ -1,0 +1,42 @@
+# The bag drawer: it opens on the line just added, counts down to free shipping ($200), changes
+# quantities (the stepper is named after the line: "One more Merino Crew Neck, Ink M"), removes lines, and survives a reload (it is kept in localStorage).
+url: http://localhost:4200
+name: Bag drawer
+tags:
+  - bag
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: subflows/add-piece.yaml
+    env:
+      PIECE: Merino Crew Neck
+      SIZE: M
+- assertVisible: ".*Add \\$102\\.00 more for free shipping\\..*"
+- tapOn:
+    id: "One more Merino Crew Neck.*"
+- assertVisible: ".*Add \\$4\\.00 more for free shipping\\..*"
+- tapOn: "\\s*Keep shopping\\s*"
+- runFlow:
+    file: subflows/add-piece.yaml
+    env:
+      PIECE: Silk Tunic
+      SIZE: S
+- assertVisible: ".*Shipping is free on this order\\..*"
+- tapOn: "\\s*Keep shopping\\s*"
+
+# The bag comes back after a reload; the header's bag button opens it.
+- launchApp
+- tapOn: "Bag"
+- assertVisible: "Silk Tunic"
+- assertVisible: "Merino Crew Neck"
+- tapOn:
+    id: "One fewer Merino Crew Neck.*"
+- assertVisible: ".*Shipping is free on this order\\..*"
+- tapOn:
+    text: ".*Remove.*"
+    below: "Silk Tunic"
+- assertNotVisible: "Silk Tunic"
+- assertVisible: ".*Add \\$102\\.00 more for free shipping\\..*"
+- tapOn: ".*Remove.*"
+- assertVisible: "Your bag is empty"

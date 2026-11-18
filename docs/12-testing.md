@@ -11,6 +11,7 @@ Marlow tiene **264 tests en 36 ficheros**, todos con Vitest sobre jsdom a travé
 | [Unitarios](./13-testing-unit.md)          | 16       | 114   | Reglas puras: direcciones, recorridos, sesión firmada, stock, dinero, idioma, plantillas de email                     |
 | [Integración](./14-testing-integration.md) | 11       | 69    | La API de la tienda llamada directamente, la cuenta, el webhook de Neon Auth, el envío de email y las migraciones SQL |
 | [Flujos completos](./15-testing-e2e.md)    | 9        | 81    | La app entera renderizada con sus rutas reales y la API interceptada hacia el servidor de verdad                      |
+| [Navegador](./15-testing-e2e.md)           | 8        | 8     | Maestro en Chromium contra el servidor de desarrollo: planta, ficha, bolsa, checkout, idioma y permisos               |
 | [CI](./16-testing-ci.md)                   | —        | —     | No hay GitHub Actions; el build de la plataforma es la única puerta automática                                        |
 
 ## Comandos
@@ -19,6 +20,7 @@ Marlow tiene **264 tests en 36 ficheros**, todos con Vitest sobre jsdom a travé
 npm test -- --watch=false   # una pasada: los 264 tests
 npm test                    # en una terminal, se queda observando cambios
 npm run test:scripts        # node --test sobre scripts/ (los 28 tests de la plantilla)
+maestro test .maestro/      # los 8 flujos de Maestro, con DATABASE_URL= npm start corriendo
 ```
 
 ## Convenciones

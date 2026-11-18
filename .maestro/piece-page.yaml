@@ -1,0 +1,34 @@
+# A piece's page: the size is the shopper's choice, the color is picked on the page, and adding
+# asks for a size first. Back returns to the floor where the shopper left it.
+url: http://localhost:4200
+name: Piece page
+tags:
+  - catalog
+---
+- launchApp:
+    clearState: true
+- scrollUntilVisible:
+    element: "Merino Crew Neck"
+    centerElement: true
+- tapOn: "Merino Crew Neck"
+- assertVisible: "Fine merino, knitted tight enough to sit under a jacket."
+- assertVisible: "\\$98.00"
+# No size is preselected while more than one is left, and adding without one asks for it.
+- assertVisible: ".*Choose a size\\..*"
+- tapOn: "Add to bag"
+- assertVisible: "Choose a size to add it to your bag."
+- tapOn:
+    text: "Oat"
+    above: "Size"
+- tapOn:
+    text: "L"
+    above: "Add to bag"
+- assertNotVisible: "Choose a size to add it to your bag."
+- tapOn: "Add to bag"
+- assertVisible: "Added Merino Crew Neck, Oat L."
+- tapOn: "\\s*Keep shopping\\s*"
+- assertNotVisible: "Added Merino Crew Neck, Oat L."
+# Back walks the browser history to the floor, at the card the piece was opened from.
+- tapOn: "Back"
+- assertVisible: "Merino Crew Neck"
+- assertVisible: "Camel Field Jacket"

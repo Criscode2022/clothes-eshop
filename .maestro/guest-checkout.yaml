@@ -1,0 +1,44 @@
+# A guest buys a piece to pick up at the shop, paying there. The order page has no Cancel for a
+# guest: it gives the reference to quote at the shop instead.
+# Run it only against the in-memory book (DATABASE_URL empty): it places a real order otherwise.
+# Each run takes one Merino Crew Neck in S from that book's stock (6 to start with, and no other
+# flow orders it); restarting npm start puts the stock back.
+url: http://localhost:4200
+name: Guest checkout
+tags:
+  - checkout
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: subflows/add-piece.yaml
+    env:
+      PIECE: Merino Crew Neck
+      SIZE: S
+- tapOn: "Check out"
+- assertVisible: "Checkout"
+- tapOn: "Full name"
+- inputText: "Ada Lovelace"
+- tapOn: "Email"
+- inputText: "ada@example.com"
+- tapOn: "Phone"
+- inputText: "+1 401 555 0134"
+- tapOn: "Pick up at the shop"
+- assertVisible: ".*14 Selvedge Row.*"
+# Pay at the shop is offered only for an order picked up there.
+- scrollUntilVisible:
+    element: "Pay at the shop"
+    centerElement: true
+- tapOn: "Pay at the shop"
+- scrollUntilVisible:
+    element: ".*Place order.*"
+- tapOn: ".*Place order.*"
+- assertVisible: ".*Thank you, Ada Lovelace\\. Your order is placed\\..*"
+- assertVisible: "Order MR-.*"
+- assertVisible: "Order placed"
+- assertNotVisible:
+    id: "Cancel order .*"
+- scrollUntilVisible:
+    element: ".*Placed without an account: to cancel it, give the shop the reference MR-.*"
+- assertVisible: "Merino Crew Neck"
+- assertVisible: "Pick up at"
