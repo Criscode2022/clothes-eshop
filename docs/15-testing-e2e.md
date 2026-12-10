@@ -132,10 +132,11 @@ Los pasos que se repiten van en `subflows/`, como añadir una prenda:
 ```bash
 DATABASE_URL= npm start   # el libro en memoria: el checkout no escribe en Neon
 maestro test .maestro/    # los 8 flujos, unos 4 minutos
+maestro test --headless --screen-size 1280x1400 .maestro/   # igual que CI, sin ventana
 ```
 
 Cada pasada de `guest-checkout.yaml` gasta una prenda del stock en memoria; reiniciar el servidor lo repone.
 
 Los agentes tienen además el servidor MCP de Maestro (`maestro` en `.mcp.json`), que arranca `scripts/maestro-mcp.mjs`: inspecciona la pantalla, corre un flujo y ayuda a escribir los nuevos. El script busca Java y el CLI, porque Maestro no arranca sin `JAVA_HOME`.
 
-Los flujos no están en ningún CI. Comprobado el 18 de noviembre de 2026: los 8 pasan en local.
+CI los corre en cada push y PR a `main`: `maestro.yml` arranca la tienda sin `DATABASE_URL`, con el stock entero, y pasa los 8 flujos en Chromium headless ([CI](./16-testing-ci.md)). Comprobado el 10 de diciembre de 2026: los 8 pasan en local, con ventana y headless.
