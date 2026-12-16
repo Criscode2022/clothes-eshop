@@ -35,6 +35,7 @@ import {
 } from './mail/neon-auth-webhook';
 import { ShopMail } from './mail/shop-mail';
 import { isFilePath } from './static-files';
+import { securityHeaders } from './security-headers';
 
 loadLocalEnv();
 // A restart or a new deploy starts a fresh process. Each derives the same keys from the database secret,
@@ -45,6 +46,9 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+
+app.disable('x-powered-by');
+app.use(securityHeaders);
 
 /** Gmail when GMAIL_USER and GMAIL_APP_PASSWORD are set, otherwise HTML files in tmp/mail-outbox. */
 const shopMail = new ShopMail(mailerFromEnv(), shopUrl(), reportShopError);
