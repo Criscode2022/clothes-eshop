@@ -330,7 +330,7 @@ Testing notes:
 - **Impeccable detector:** two findings, both false positives (it reads `ngSrc` templates as images without `src`).
 - **Finish review (impeccable):** run in-thread rather than as a separate agent, since agents are only started on request. Disposition "fix" with five items: grid top above the fold, a banned side stripe, a misplaced legend, phone summary spacing, a band above the phone product photo. All five fixed and scored resolved; the verdict pass ended at **"ship"**, covering those five fixes.
 - **Accessibility:** axe-core 4.13.0 (WCAG 2.0/2.1/2.2 A and AA plus best practice) over 21 states, light and dark, desktop and phone. After the landmark fixes in `c429694`: **zero violations**.
-- **Provenance:** the eight garment photos carry an embedded origin note ("pre-existing … source not recorded …"); pixels are byte-identical to before. Check with `.claude/skills/impeccable/scripts/impeccable embed-prompt --scan public/garments`.
+- **Provenance:** the eight garment photos carry an embedded origin note: they were generated with AI for the project, as the owner confirmed on 2026-12-22. Only the note changed that day; the image data is the same. Check with `.claude/skills/impeccable/scripts/impeccable embed-prompt --scan public/garments`.
 
 ---
 

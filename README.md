@@ -101,8 +101,9 @@ Marlow is fictional. The shop's address and bank account are invented, and order
 
 ## License
 
-The code is under the [MIT License](LICENSE). These parts have their own terms:
+The code is under the [MIT License](LICENSE). The garment photographs in `public/garments/`, which also appear in the screenshots in `docs/images/`, were generated with AI for this project.
 
-- **The garment photographs** in `public/garments/`, which also appear in the screenshots in `docs/images/`, are not covered. The project has no record of where they came from, so don't reuse them.
+These parts have their own terms:
+
 - **The Spartan UI components** in `src/app/ui/helm/` are copied from [spartan/ui](https://github.com/spartan-ng/spartan) under [its own MIT License](src/app/ui/helm/LICENSE).
 - **The agent skills** in `.agents/skills/` that come from other projects keep their licenses, MIT or Apache 2.0. [SKILLS.lock.md](SKILLS.lock.md) lists each one.
