@@ -4,22 +4,22 @@ title: Testing · unitarios
 
 # Testing · unitarios
 
-Funciones y clases sin TestBed, sin HTTP y sin base de datos. 16 ficheros, 114 tests.
+Funciones y clases sin TestBed, sin HTTP y sin base de datos. 17 ficheros, 117 tests.
 
 | Fichero                                           | Tests | Cubre                                                                                                                     |
 | ------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------- |
-| `shop/address-rules.spec.ts`                      | 15    | Nombre, email, teléfono, calle y ciudad; formato postal y región por país                                                 |
+| `shop/address-rules.spec.ts`                      | 16    | Nombre, email, teléfono, calle y ciudad; formato postal y región por país                                                 |
 | `shop/shop-cloth.spec.ts`                         | 11    | Tejido y cuidados, fotos por color (y sus dos ficheros en disco), prendas relacionadas, filas de Neon a prendas y pedidos |
 | `shop/shop-floor.spec.ts`                         | 9     | Estados de stock, tallas por color, agotado, envío gratis, dólares a céntimos, bolsa guardada                             |
 | `shop/fulfillment.spec.ts`                        | 7     | Recorridos de envío y recogida, la frase de cada paso, qué se puede cancelar                                              |
 | `shop/order-list.spec.ts`                         | 7     | Buscar y ordenar los pedidos del cliente desde la URL                                                                     |
 | `shop/session-seal.spec.ts`                       | 6     | Firmar, leer, caducar y rechazar tokens                                                                                   |
-| `i18n/i18n.spec.ts`                               | 6     | Idioma del navegador frente a la elección guardada, frases sin traducción y sus marcadores                                |
+| `i18n/i18n.spec.ts`                               | 7     | Idioma del navegador frente a la elección guardada, frases sin traducción y sus marcadores                                |
 | `mail/shop-emails.spec.ts`                        | 19    | Cada plantilla de email, en inglés y en español                                                                           |
 | `ui/slide-show.spec.ts`, `ui/slide-track.spec.ts` | 13    | Turnos del carrusel, pausa, movimiento reducido, seguimiento del deslizamiento                                            |
 | `stale-build.spec.ts`                             | 5     | Recargar una vez cuando falta el script de un build anterior                                                              |
 | `layout/site-header/header-tuck.spec.ts`          | 5     | La cabecera que se esconde al bajar y vuelve al subir                                                                     |
-| Otros                                             | 11    | Cola del panel de tienda, cliente de Neon Auth, mailer, ficheros estáticos                                                |
+| Otros                                             | 12    | Cola del panel de tienda, cliente de Neon Auth, mailer, ficheros estáticos, cabeceras de seguridad                        |
 
 ## Recorridos (`shop/fulfillment.spec.ts`)
 

@@ -39,7 +39,7 @@ Es un solo paquete Angular 22 con SSR. Un servidor Node con Express renderiza el
 | Países de envío | 41: 8 de América, 18 de Europa y 15 de Asia                       |
 | Idiomas         | Inglés y español                                                  |
 | Migraciones SQL | 6 (`db/migrations/001` a `006`)                                   |
-| Tests           | 264 en 36 ficheros, Vitest, unos 3 segundos                       |
+| Tests           | 276 en 37 ficheros, Vitest, unos 8 segundos                       |
 
 ## Cómo leer esta documentación
 

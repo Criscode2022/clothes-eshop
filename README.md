@@ -1,5 +1,7 @@
 # Marlow
 
+[![CI](https://github.com/Criscode2022/clothes-eshop/actions/workflows/maestro.yml/badge.svg?branch=main)](https://github.com/Criscode2022/clothes-eshop/actions/workflows/maestro.yml)
+
 An online shop for a small ready-to-wear label, with the staff tools behind it. Every piece shows its cloth, its care and its fit next to the price. Checkout is one page, needs no account, and never asks for a card.
 
 **[Live demo](https://clothes-eshop.cristiancode.dev)** · **[Case study](https://cristiancode.dev/featured/clothes-eshop)** · **[Documentation](https://cristiancode.dev/featured/clothes-eshop/docs)**
@@ -83,7 +85,7 @@ npm run test:scripts           # 34 tests for the repository's own scripts
 maestro test .maestro/         # 8 browser flows, with the shop running as above
 ```
 
-The browser flows need the [Maestro CLI](https://docs.maestro.dev) and Java. GitHub Actions runs them on every push to `main`. The other tests are run by hand for now.
+The browser flows need the [Maestro CLI](https://docs.maestro.dev) and Java. GitHub Actions runs all of these, and the production build, on every push to `main`.
 
 ## Stack
 

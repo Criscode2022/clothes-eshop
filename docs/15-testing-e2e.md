@@ -4,7 +4,7 @@ title: Testing · flujos completos
 
 # Testing · flujos completos
 
-Marlow no tiene Playwright. Los recorridos de punta a punta se prueban con la app entera en TestBed: las rutas reales de `app.routes.ts`, el shell, los guards y las páginas, sobre jsdom. Las llamadas a `/api/*` no se simulan: un interceptor las pasa a `handleShopHttp`, el mismo código del servidor, con el libro de la tienda en memoria. 9 ficheros, 81 tests. Al final de esta página, Maestro recorre además la tienda en un navegador real.
+Marlow no tiene Playwright. Los recorridos de punta a punta se prueban con la app entera en TestBed: las rutas reales de `app.routes.ts`, el shell, los guards y las páginas, sobre jsdom. Las llamadas a `/api/*` no se simulan: un interceptor las pasa a `handleShopHttp`, el mismo código del servidor, con el libro de la tienda en memoria. 9 ficheros, 90 tests. Al final de esta página, Maestro recorre además la tienda en un navegador real.
 
 ```ts
 const shopApiInterceptor: HttpInterceptorFn = (req, next) => {
@@ -24,8 +24,8 @@ const shopApiInterceptor: HttpInterceptorFn = (req, next) => {
 
 | Fichero                               | Tests | Cubre                                                                                                                                               |
 | ------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `shop/shop-routes.spec.ts`            | 33    | Compra, checkout, color y talla, foto a pantalla completa, cancelación, transferencia, panel de tienda, permisos                                    |
-| `pages/account/account-pages.spec.ts` | 16    | Entrar con Neon Auth, cambiar nombre y contraseña, borrar la cuenta, recuperar la contraseña, retomar o renovar la sesión                           |
+| `shop/shop-routes.spec.ts`            | 38    | Compra, checkout, color y talla, foto a pantalla completa, cancelación, transferencia, panel de tienda, permisos                                    |
+| `pages/account/account-pages.spec.ts` | 20    | Entrar con Neon Auth, cambiar nombre y contraseña, borrar la cuenta, recuperar la contraseña, retomar o renovar la sesión                           |
 | `layout/shell.spec.ts`                | 11    | Landmarks, enlace de salto, foco tras navegar, la bolsa que se abre y se cierra, el aviso de página lenta                                           |
 | `app.spec.ts`                         | 5     | La portada con las 8 prendas y sus precios, qué fotos se cargan con la página, una categoría con su nota de corte, una URL desconocida vuelve a `/` |
 | `shop/bag.spec.ts`                    | 4     | El panel se abre en la línea añadida; la bolsa se guarda y se restaura                                                                              |

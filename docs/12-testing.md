@@ -4,22 +4,22 @@ title: Testing · visión
 
 # Testing · visión
 
-Marlow tiene **264 tests en 36 ficheros**, todos con Vitest sobre jsdom a través del builder `@angular/build:unit-test`. La suite entera tarda unos 3 segundos y no necesita red ni base de datos: sin `DATABASE_URL`, el libro de la tienda vive en memoria y cada test lo reinicia (`resetShopServer()`).
+Marlow tiene **276 tests en 37 ficheros**, todos con Vitest sobre jsdom a través del builder `@angular/build:unit-test`. La suite entera tarda unos 8 segundos y no necesita red ni base de datos: sin `DATABASE_URL`, el libro de la tienda vive en memoria y cada test lo reinicia (`resetShopServer()`).
 
 | Capa                                       | Ficheros | Tests | Qué cubre                                                                                                             |
 | ------------------------------------------ | -------- | ----- | --------------------------------------------------------------------------------------------------------------------- |
-| [Unitarios](./13-testing-unit.md)          | 16       | 114   | Reglas puras: direcciones, recorridos, sesión firmada, stock, dinero, idioma, plantillas de email                     |
+| [Unitarios](./13-testing-unit.md)          | 17       | 117   | Reglas puras: direcciones, recorridos, sesión firmada, stock, dinero, idioma, plantillas de email                     |
 | [Integración](./14-testing-integration.md) | 11       | 69    | La API de la tienda llamada directamente, la cuenta, el webhook de Neon Auth, el envío de email y las migraciones SQL |
-| [Flujos completos](./15-testing-e2e.md)    | 9        | 81    | La app entera renderizada con sus rutas reales y la API interceptada hacia el servidor de verdad                      |
+| [Flujos completos](./15-testing-e2e.md)    | 9        | 90    | La app entera renderizada con sus rutas reales y la API interceptada hacia el servidor de verdad                      |
 | [Navegador](./15-testing-e2e.md)           | 8        | 8     | Maestro en Chromium contra el servidor de desarrollo: planta, ficha, bolsa, checkout, idioma y permisos               |
-| [CI](./16-testing-ci.md)                   | —        | —     | GitHub Actions corre los 8 flujos de Maestro; Vitest sigue fuera de CI                                                |
+| [CI](./16-testing-ci.md)                   | —        | —     | GitHub Actions corre los tests de Vitest, los de `scripts/`, el build y los 8 flujos de Maestro                       |
 
 ## Comandos
 
 ```bash
-npm test -- --watch=false   # una pasada: los 264 tests
+npm test -- --watch=false   # una pasada: los 276 tests
 npm test                    # en una terminal, se queda observando cambios
-npm run test:scripts        # node --test sobre scripts/ (los 28 tests de la plantilla)
+npm run test:scripts        # node --test sobre scripts/ (los 34 tests de esos scripts)
 maestro test .maestro/      # los 8 flujos de Maestro, con DATABASE_URL= npm start corriendo
 ```
 

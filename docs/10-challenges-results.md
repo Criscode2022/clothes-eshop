@@ -38,5 +38,5 @@ Las fotos pasaron de JPEG a AVIF a calidad 65 (60 alisaba el punto y la sarga de
 - Compra completa como invitado o con cuenta: envío o recogida, tres formas de pago, seguimiento, cancelación y emails en el idioma del pedido.
 - Panel de tienda y backoffice separados por rol, con permisos en la base de datos (RLS) y en el servidor.
 - Bundle inicial de 493 kB (126 kB transferidos), dentro del presupuesto de 500 kB.
-- 264 tests en 36 ficheros, todos en verde, en unos 3 segundos.
+- 276 tests en 37 ficheros, todos en verde, en unos 8 segundos.
 - Accesibilidad: en la revisión del rediseño (2026-10-04), axe-core no encontró errores en 21 estados de la tienda, en claro y oscuro, escritorio y móvil.
