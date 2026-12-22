@@ -1,6 +1,7 @@
 {
   "name": "angular-neon-agent-template",
   "version": "0.0.0",
+  "license": "MIT",
   "scripts": {
     "ng": "ng",
     "onboarding": "node scripts/onboarding.mjs",

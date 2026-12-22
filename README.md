@@ -98,3 +98,11 @@ The case study is in [`docs/`](docs/README.md), in Spanish. Good places to start
 Coding agents start from [AGENTS.md](AGENTS.md), then [PROJECT.md](PROJECT.md) and [APP.md](APP.md).
 
 Marlow is fictional. The shop's address and bank account are invented, and orders placed in the demo are test data.
+
+## License
+
+The code is under the [MIT License](LICENSE). These parts have their own terms:
+
+- **The garment photographs** in `public/garments/`, which also appear in the screenshots in `docs/images/`, are not covered. The project has no record of where they came from, so don't reuse them.
+- **The Spartan UI components** in `src/app/ui/helm/` are copied from [spartan/ui](https://github.com/spartan-ng/spartan) under [its own MIT License](src/app/ui/helm/LICENSE).
+- **The agent skills** in `.agents/skills/` that come from other projects keep their licenses, MIT or Apache 2.0. [SKILLS.lock.md](SKILLS.lock.md) lists each one.
